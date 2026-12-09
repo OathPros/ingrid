@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ingrid’s communications and web portfolio preview.">
+<meta name="robots" content="noindex">
+<title>Ingrid — Communications & Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<header class="site-header wrap">
+  <a class="wordmark" href="./">ingrid<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="#work">Selected work</a><a href="#about">About</a></nav>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="intro">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Communications &amp; web</p>
+      <h1 id="intro">Making information<br> <em>easier to find.</em></h1>
+      <p class="intro">A portfolio for Ingrid’s work across digital communications, website updates, and content people can use.</p>
+      <a class="primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+    </div>
+    <div class="hero-note"><span>Portfolio preview</span><p>Six fictional projects show how Ingrid’s work could be presented.</p></div>
+  </section>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="work-heading">
+        <div><p class="eyebrow"><span class="dot"></span> Project gallery</p><h2 id="work-title">Selected work</h2></div>
+        <a href="#all-work">View all projects <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="gallery" aria-label="Spiral gallery">
+        <div class="project-feature">
+          <p class="eyebrow" id="position"></p>
+          <div id="featured" aria-live="polite"></div>
+          <div class="gallery-controls">
+            <button type="button" id="prev" aria-label="Previous project">←</button>
+            <button type="button" id="next" aria-label="Next project">→</button>
+          </div>
+        </div>
+        <div class="spiral" id="spiral" aria-label="Choose a project">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="index" id="all-work">
+        <h3>All projects</h3>
+        <div class="grid" id="grid"></div>
+        <noscript><p>Enable JavaScript to browse the six sample case studies.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="about wrap" id="about">
+    <div><p class="eyebrow"><span class="dot"></span> About</p><h2>Meet Ingrid</h2></div>
+    <p>This portfolio is designed for communications and web roles. The sample projects show how Ingrid could present the audience she served, the decisions she made, and what she contributed.</p>
+  </section>
+</main>
+<footer class="wrap"><span class="wordmark">ingrid<span>.</span></span><a href="#intro">Back to top ↑</a></footer>
+<dialog id="case-study" aria-labelledby="case-title"><div class="dialog-inner"><button type="button" class="close" aria-label="Close case study" autofocus>×</button><div id="case-content"></div></div></dialog>
+</body>
+</html>
