@@ -48,6 +48,7 @@ function mountHeaderGallery(projects) {
   const viewport = gallery.querySelector(".exhibition-viewport");
   const track = gallery.querySelector(".exhibition-track");
   const pause = gallery.querySelector(".exhibition-pause");
+  const current = gallery.querySelector(".exhibition-current");
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const art = headerArtwork.flatMap(image => {
     const project = projects.find(item => item.slug === image.project);
@@ -85,6 +86,9 @@ function mountHeaderGallery(projects) {
   gallery.hidden = false;
 
   let cycle = 0;
+  let stageWidth = 0;
+  let pieces = [];
+  let featuredIndex = -1;
   let repeats = 0;
   let phase = 0;
   let frame = 0;
@@ -100,9 +104,32 @@ function mountHeaderGallery(projects) {
   const normalize = value => ((value % cycle) + cycle) % cycle;
 
   function draw() {
-    track.style.transform = preference.matches || !cycle
-      ? ""
-      : "translate3d(" + (-repeats * cycle - phase) + "px, 0, 0)";
+    if (preference.matches || !cycle) {
+      track.style.transform = "";
+      return;
+    }
+
+    const offset = -repeats * cycle - phase;
+    track.style.transform = "translate3d(" + offset + "px, 0, 0)";
+    let nearest = null;
+    let closest = Infinity;
+    for (const piece of pieces) {
+      const distance = (piece.center + offset - stageWidth / 2) / (stageWidth / 2);
+      if (Math.abs(distance) < closest) {
+        nearest = piece;
+        closest = Math.abs(distance);
+      }
+      if (Math.abs(distance) > 1.8) continue;
+      const turn = Math.max(-1, Math.min(1, distance));
+      const angle = stageWidth < 601 ? 18 : 32;
+      const scale = 1 - Math.abs(turn) * (stageWidth < 601 ? .075 : .12);
+      piece.node.style.transform = "perspective(900px) rotateY(" + (-turn * angle) +
+        "deg) scale(" + scale + ")";
+    }
+    if (nearest && featuredIndex !== nearest.index) {
+      featuredIndex = nearest.index;
+      current.textContent = art[featuredIndex].project.title;
+    }
   }
 
   function advance(now) {
@@ -147,6 +174,7 @@ function mountHeaderGallery(projects) {
       for (const copy of track.querySelectorAll('[aria-hidden="true"]')) copy.remove();
       repeats = 0;
       cycle = 0;
+      for (const node of originals) node.style.transform = "";
       pause.hidden = true;
       draw();
       syncMotion();
@@ -155,7 +183,10 @@ function mountHeaderGallery(projects) {
     pause.hidden = false;
     const width = row.getBoundingClientRect().width;
     if (!width) return;
-    phase = cycle ? phase * width / cycle : width - 24;
+    stageWidth = viewport.clientWidth;
+    phase = cycle
+      ? phase * width / cycle
+      : originals[0].offsetLeft + originals[0].offsetWidth / 2 - stageWidth / 2;
     cycle = width;
     const copies = Math.ceil(viewport.clientWidth / cycle) + 1;
     if (copies !== repeats) {
@@ -166,6 +197,11 @@ function mountHeaderGallery(projects) {
       }
       repeats = copies;
     }
+    pieces = [...track.querySelectorAll(".exhibition-piece")].map(node => ({
+      node,
+      index: Number(node.dataset.piece),
+      center: node.offsetLeft + node.offsetWidth / 2
+    }));
     if (!focus) phase = normalize(phase);
     draw();
     syncMotion();
@@ -201,10 +237,9 @@ function mountHeaderGallery(projects) {
     syncMotion();
     const piece = event.target.closest("a.exhibition-piece");
     if (!piece || !piece.matches(":focus-visible") || preference.matches || !cycle) return;
-    const bounds = piece.getBoundingClientRect();
-    const opening = viewport.getBoundingClientRect();
-    if (bounds.left < opening.left + 6 || bounds.right > opening.right - 6) {
-      phase += bounds.left - opening.left - Math.max(8, (opening.width - bounds.width) / 2);
+    const entry = pieces.find(item => item.node === piece);
+    if (entry) {
+      phase = entry.center - repeats * cycle - stageWidth / 2;
       draw();
     }
   });
