@@ -10,33 +10,47 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="header-gallery.js" defer></script>
 <script src="portfolio.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
-<main class="wrap">
-  <header class="intro">
-    <h1>Ingrid <span>Communications &amp; web</span></h1>
-    <p>Six fictional work samples for a portfolio preview.</p>
+<main>
+  <header class="portfolio-header">
+    <div class="intro wrap">
+      <h1>Ingrid <span>Communications &amp; web portfolio</span></h1>
+      <p>Six fictional work samples for a portfolio preview.</p>
+    </div>
+    <section class="exhibition" aria-label="Portfolio project gallery" hidden>
+      <div class="exhibition-viewport">
+        <div class="exhibition-track"></div>
+      </div>
+      <div class="exhibition-footer">
+        <a href="artwork/credits.html">Illustrative photography · Image credits</a>
+        <button type="button" class="exhibition-pause">Pause motion</button>
+      </div>
+    </section>
   </header>
 
-  <section class="gallery" id="work" aria-label="Featured work">
-    <div class="featured" id="featured" aria-live="polite"></div>
-    <div class="browse">
-      <div class="spiral" id="spiral" role="group" aria-label="Spiral project selector"></div>
-      <div class="controls">
-        <button type="button" id="prev">Previous</button>
-        <p id="position"></p>
-        <button type="button" id="next">Next</button>
+  <div class="wrap">
+    <section class="gallery" id="work" aria-label="Featured work">
+      <div class="featured" id="featured" aria-live="polite"></div>
+      <div class="browse">
+        <div class="spiral" id="spiral" role="group" aria-label="Spiral project selector"></div>
+        <div class="controls">
+          <button type="button" id="prev">Previous</button>
+          <p id="position"></p>
+          <button type="button" id="next">Next</button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="index" id="all-work">
-    <h2>All projects</h2>
-    <ul id="grid"></ul>
-    <noscript><p>Enable JavaScript to browse the six case studies.</p></noscript>
-  </section>
+    <section class="index" id="all-work">
+      <h2>All projects</h2>
+      <ul id="grid"></ul>
+      <noscript><p>Enable JavaScript to browse the six case studies.</p></noscript>
+    </section>
+  </div>
 </main>
 <dialog id="case-study" aria-labelledby="case-title">
   <div class="dialog-inner">

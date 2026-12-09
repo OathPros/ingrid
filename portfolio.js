@@ -188,3 +188,5 @@ dialog.addEventListener("close", () => {
 window.addEventListener("hashchange", showRoute);
 select(0);
 showRoute();
+
+mountHeaderGallery(projects);
