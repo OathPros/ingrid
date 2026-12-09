@@ -1,45 +1,45 @@
 const headerArtwork = [
   {
-    "project": "homepage-refresh",
-    "width": 1100,
-    "height": 681,
-    "smallWidth": 640,
-    "alt": "Archival view of Cornell’s Arts Quadrangle"
-  },
-  {
-    "project": "newsletter",
+    "project": "guest-arrival",
     "width": 1280,
-    "height": 991,
+    "height": 853,
     "smallWidth": 640,
-    "alt": "Archival photograph of the Oxford College reading room"
+    "alt": "Warmly lit hotel reception lounge at dusk"
   },
   {
-    "project": "event-campaign",
-    "width": 960,
+    "project": "reservation-change",
+    "width": 853,
     "height": 1280,
-    "smallWidth": 480,
-    "alt": "Visitors at the University of Hong Kong information day"
+    "smallWidth": 426,
+    "alt": "Stone entrance to a hotel"
   },
   {
-    "project": "accessibility-review",
+    "project": "shift-handoff",
     "width": 1280,
-    "height": 686,
+    "height": 853,
     "smallWidth": 640,
-    "alt": "Close-up of the keys on a computer keyboard"
+    "alt": "Hotel reception desks with shaded table lamps"
   },
   {
-    "project": "student-story",
+    "project": "service-recovery",
     "width": 1280,
-    "height": 851,
+    "height": 960,
     "smallWidth": 640,
-    "alt": "A radio studio with microphones and recording equipment"
+    "alt": "Seating in the lobby of the Douglas Gadsden Hotel"
   },
   {
-    "project": "cms-guide",
-    "width": 960,
+    "project": "event-hosting",
+    "width": 1280,
+    "height": 853,
+    "smallWidth": 640,
+    "alt": "Bali hotel ballroom set for an event"
+  },
+  {
+    "project": "local-recommendations",
+    "width": 964,
     "height": 1280,
-    "smallWidth": 480,
-    "alt": "A stone arch and tower at Duke University"
+    "smallWidth": 482,
+    "alt": "Dining tables in a restaurant at evening service"
   }
 ];
 

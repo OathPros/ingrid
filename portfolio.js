@@ -1,55 +1,91 @@
-// Replace these fictional examples with Ingrid’s approved work.
 const projects = [
   {
-    slug: "homepage-refresh", category: "Web content", title: "A clearer campus homepage",
-    summary: "A homepage concept that puts high-demand student services within easy reach.",
-    brief: "Students arriving from search need to find advising, financial support, or accessibility services quickly.",
-    approach: "Inventory existing pages, group links around common student tasks, and rewrite navigation labels in plain language. Prototype the new layout at mobile and desktop widths.",
-    evidence: "Show the old and proposed page structures, annotated wireframes, and a short task-based usability check."
+    slug: "guest-arrival",
+    category: "Front desk",
+    title: "Early guest arrival",
+    summary: "What to say when a guest arrives before their room is ready.",
+    scenario: "A guest arrives two hours early after a long flight. Their assigned room is still being cleaned.",
+    sampleTitle: "At the desk",
+    sample: [
+      "Welcome. I can check whether a room of the type you booked is ready.",
+      "If we need a little more time, I can store your bags and show you where to wait. Would you prefer a text or a call when the room is ready?"
+    ],
+    followThrough: "Confirm room status with housekeeping, log the guest’s preferred contact method, and send the promised update."
   },
   {
-    slug: "newsletter", category: "Email communications", title: "The Campus Brief",
-    summary: "A reusable newsletter format for updates, deadlines, and events.",
-    brief: "Students need a single place to scan important updates without digging through several announcements.",
-    approach: "Put deadlines first, group recurring items into consistent sections, and use descriptive links and a responsive email template.",
-    evidence: "Show the email design, subject-line options, and the mobile preview. Add verified click data if available."
+    slug: "reservation-change",
+    category: "Reservations",
+    title: "A change to a booking",
+    summary: "A written reply that confirms dates, rates, and the next step.",
+    scenario: "A guest emails asking to move a two-night stay one day later. The new dates are available at a different rate.",
+    sampleTitle: "Email reply",
+    sample: [
+      "I can move your stay to June 12–14. The same room type is available at $159 per night before taxes. Your original booking is still in place.",
+      "If the new dates and rate work for you, reply here and I’ll send a revised confirmation with the total and cancellation terms."
+    ],
+    followThrough: "Verify the booking channel, rate, tax, and change policy before writing back. Update the reservation only after the guest confirms."
   },
   {
-    slug: "event-campaign", category: "Campaign communications", title: "An open house campaign",
-    summary: "A coordinated set of social, email, and web materials around one event.",
-    brief: "Prospective attendees need to understand who the event is for and how to register.",
-    approach: "Create a messaging brief, adapt the copy for each channel, and give every piece a consistent registration call to action.",
-    evidence: "Show the content calendar, a set of social graphics, and the event landing page."
+    slug: "shift-handoff",
+    category: "Hotel operations",
+    title: "Evening shift handoff",
+    summary: "A short desk note that gives every open item an owner and a deadline.",
+    scenario: "Three items are still open as the evening front desk takes over.",
+    sampleTitle: "Handoff note · 3 p.m.",
+    sample: [
+      "Accessible room check: housekeeping to verify the requested setup by 3:30 p.m. Front desk to confirm before arrival.",
+      "Luggage tag 041: two bags in secure storage. Evening desk to match the claim ticket at pickup.",
+      "Taxi request: night auditor to confirm a 5:30 a.m. pickup and leave the confirmation at the desk."
+    ],
+    followThrough: "Keep the record in the approved team system. Confirm the receiving colleague has seen the time-sensitive items."
   },
   {
-    slug: "accessibility-review", category: "Web quality", title: "An accessibility review",
-    summary: "A practical audit that turns accessibility findings into a prioritized fix list.",
-    brief: "A small team needs to identify which page issues most affect everyday use.",
-    approach: "Check keyboard navigation, headings, link text, contrast, and image alternatives. Record clear reproduction steps and prioritize findings by impact.",
-    evidence: "Show an annotated audit excerpt and a before-and-after example of a verified fix."
+    slug: "service-recovery",
+    category: "Guest relations",
+    title: "A late-night noise complaint",
+    summary: "A calm response with a clear time for the next update.",
+    scenario: "A guest calls at 11:20 p.m. because noise in the corridor is keeping them awake.",
+    sampleTitle: "Phone response",
+    sample: [
+      "I’m sorry the noise has interrupted your evening. I’ll ask our duty team to check the corridor now.",
+      "I’ll call you back within 15 minutes with an update. If the noise continues, I’ll check what room options are available."
+    ],
+    followThrough: "Follow property policy for contacting the duty team. Record what was reported, check whether the issue has stopped, and keep the callback time."
   },
   {
-    slug: "student-story", category: "Editorial", title: "A student story in focus",
-    summary: "An interview-led feature adapted for web, email, and social.",
-    brief: "Introduce prospective students to campus life through one person’s experience.",
-    approach: "Prepare open interview questions, confirm quotes and permissions, and edit the story around a specific moment. Write channel-specific excerpts.",
-    evidence: "Show the approved feature, an interview outline, and the final promotional copy."
+    slug: "event-hosting",
+    category: "Events",
+    title: "Before the doors open",
+    summary: "A pre-event checklist for room setup, arrivals, and service.",
+    scenario: "A private dinner for 24 guests starts at 6 p.m. The host has requested an accessible route and provided dietary requirements.",
+    sampleTitle: "Pre-service checklist",
+    sample: [
+      "5:15 p.m. · Verify room layout, clear routes, and table count against the event order.",
+      "5:30 p.m. · Confirm the dietary list with the kitchen lead and agree how meals will be identified.",
+      "5:45 p.m. · Brief the door host on arrivals, late guests, and the contact for last-minute changes."
+    ],
+    followThrough: "Escalate any unconfirmed dietary or access requirement to the event lead before guests arrive."
   },
   {
-    slug: "cms-guide", category: "Content operations", title: "A CMS publishing guide",
-    summary: "A handoff guide that helps new editors publish consistent, accessible pages.",
-    brief: "Occasional CMS editors need a repeatable process they can follow independently.",
-    approach: "Document drafts, reviews, and publishing with screenshots. Include a checklist for headings, links, image descriptions, and mobile review.",
-    evidence: "Show a guide excerpt, the pre-publish checklist, and any feedback from someone who tried it."
+    slug: "local-recommendations",
+    category: "Concierge",
+    title: "A dinner recommendation",
+    summary: "A quick way to turn an open-ended request into two useful options.",
+    scenario: "A guest wants dinner nearby, has a modest budget, and needs step-free access.",
+    sampleTitle: "At the desk",
+    sample: [
+      "What time would you like to eat, and how far would you like to walk?",
+      "I’ll check two options within your budget and call ahead to verify step-free entry and availability. If one suits you, I can help book it."
+    ],
+    followThrough: "Share the route, price range, and booking details. If a detail could affect the guest’s visit, verify it directly with the venue."
   }
 ];
 
-const feature = document.querySelector("#featured");
-const spiral = document.querySelector("#spiral");
+const samples = document.querySelector("#samples");
 const dialog = document.querySelector("#case-study");
 const caseContent = document.querySelector("#case-content");
-let active = 0;
 let opener;
+let returnHash = "";
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -58,100 +94,20 @@ function element(tag, className, content) {
   return node;
 }
 
-const samples = {
-  "homepage-refresh": {
-    kind: "page", source: "Student Services", title: "What do you need help with?",
-    lines: ["Book an advising appointment", "Find emergency financial support", "Request academic accommodations"]
-  },
-  newsletter: {
-    kind: "email", source: "The Campus Brief", title: "What’s on this week",
-    lines: ["Wednesday · Course withdrawal deadline", "Thursday · Résumé drop-in, 2–4 p.m.", "Friday · Sign up for exam prep"]
-  },
-  "event-campaign": {
-    kind: "event", source: "Saturday, October 17 · 10 a.m.–2 p.m.", title: "Campus Open House",
-    lines: ["10:30 a.m. · Campus tours", "Noon · Student Q&A", "Registration closes October 15"]
-  },
-  "accessibility-review": {
-    kind: "audit", source: "Student Services / Accessibility review", title: "Keyboard focus disappears",
-    lines: ["Finding · The advising link loses its outline on focus.", "Impact · Keyboard users can lose their place in the menu.", "Fix · Restore a visible focus indicator and retest by tabbing."]
-  },
-  "student-story": {
-    kind: "story", source: "Student Life / Feature excerpt", title: "The first club meeting is the hardest",
-    lines: ["On her second week of classes, Maya walked past the radio booth three times before going in. By November she was hosting the Thursday lunch show."]
-  },
-  "cms-guide": {
-    kind: "guide", source: "CMS publishing guide", title: "Before you publish",
-    lines: ["Set a page title and check the heading order.", "Verify links in the preview.", "Add alt text to informative images.", "Check the page on a phone."]
-  }
-};
-
-function artifact(project, compact = false) {
-  const sample = samples[project.slug];
-  const sheet = element("div", "artifact " + sample.kind);
-  if (compact) sheet.setAttribute("aria-hidden", "true");
-  const source = element("p", "artifact-source", sample.source);
-  const title = element("p", "artifact-title", sample.title);
-  sheet.append(source, title);
-  if (!compact) {
-    if (sample.kind === "story") {
-      sheet.append(element("p", "excerpt", sample.lines[0]));
-    } else {
-      const lines = element("ul", "artifact-lines");
-      sample.lines.forEach(line => lines.append(element("li", "", line)));
-      sheet.append(lines);
-    }
-  }
-  return sheet;
-}
-
-function caseLink(project, label) {
-  const link = element("a", "case-link", label);
+for (const project of projects) {
+  const card = element("li", "sample-card");
+  const link = element("a", "sample-link");
   link.href = "#project-" + project.slug;
-  return link;
+  link.append(
+    element("p", "sample-category", project.category),
+    element("h3", "", project.title),
+    element("p", "sample-summary", project.summary)
+  );
+  card.append(link);
+  samples.append(card);
 }
 
-const orbit = projects.map((project, index) => {
-  const button = element("button", "orbit-card");
-  button.type = "button";
-  button.setAttribute("aria-label", project.title);
-  button.append(artifact(project, true));
-  button.addEventListener("click", () => select(index));
-  spiral.append(button);
-
-  const row = element("li", "index-row");
-  const link = caseLink(project, project.title);
-  link.append(element("span", "index-category", project.category));
-  row.append(link);
-  document.querySelector("#grid").append(row);
-  return button;
-});
-
-function select(index) {
-  active = (index + projects.length) % projects.length;
-  const project = projects[active];
-  document.querySelector("#position").textContent = (active + 1) + " of " + projects.length;
-  const caption = element("div", "caption");
-  const copy = element("div", "caption-copy");
-  copy.append(element("h2", "", project.title), element("p", "", project.summary));
-  const link = caseLink(project, "Read case study");
-  link.classList.add("primary");
-  caption.append(copy, link);
-  feature.replaceChildren(artifact(project), caption);
-
-  orbit.forEach((button, slot) => {
-    const step = (slot - active + projects.length) % projects.length;
-    const angle = (step * 67 - 110) * Math.PI / 180;
-    const radius = 12 + step * 5;
-    button.style.setProperty("--x", (50 + Math.cos(angle) * radius) + "%");
-    button.style.setProperty("--y", (48 + Math.sin(angle) * radius) + "%");
-    button.style.setProperty("--scale", step === 0 ? 1 : 0.82);
-    button.style.zIndex = String(step === 0 ? 8 : step);
-    button.setAttribute("aria-pressed", String(step === 0));
-    button.tabIndex = step === 0 ? 0 : -1;
-  });
-}
-
-function showRoute() {
+function showProject() {
   const project = projects.find(item => location.hash === "#project-" + item.slug);
   if (!project) {
     if (dialog.open) dialog.close();
@@ -160,33 +116,35 @@ function showRoute() {
 
   const title = element("h2", "", project.title);
   title.id = "case-title";
-  caseContent.replaceChildren(title, element("p", "sample-note", "Fictional work sample"), artifact(project));
-  for (const [heading, copy] of [["The brief", project.brief], ["Proposed approach", project.approach], ["Evidence to include", project.evidence]]) {
-    caseContent.append(element("h3", "", heading), element("p", "", copy));
-  }
+  const example = element("section", "case-example");
+  example.append(element("h3", "", project.sampleTitle));
+  for (const paragraph of project.sample) example.append(element("p", "", paragraph));
+  caseContent.replaceChildren(
+    element("p", "sample-category", project.category + " · Practice scenario"),
+    title,
+    element("p", "case-scenario", project.scenario),
+    example,
+    element("h3", "follow-heading", "Follow-through"),
+    element("p", "", project.followThrough)
+  );
+
   if (!dialog.open) {
     opener = document.activeElement;
     dialog.showModal();
   }
 }
 
-document.querySelector("#prev").addEventListener("click", () => select(active - 1));
-document.querySelector("#next").addEventListener("click", () => select(active + 1));
-document.querySelector(".gallery").addEventListener("keydown", event => {
-  if (event.target instanceof HTMLButtonElement && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-    event.preventDefault();
-    const fromSelector = spiral.contains(event.target);
-    select(active + (event.key === "ArrowRight" ? 1 : -1));
-    if (fromSelector) orbit[active].focus();
-  }
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#project-"]');
+  if (link) returnHash = location.hash;
 });
 document.querySelector(".close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
-  if (location.hash.startsWith("#project-")) history.replaceState(null, "", "#work");
+  if (location.hash.startsWith("#project-")) {
+    history.replaceState(null, "", location.pathname + location.search + returnHash);
+  }
   if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
 });
-window.addEventListener("hashchange", showRoute);
-select(0);
-showRoute();
-
+window.addEventListener("hashchange", showProject);
+showProject();
 mountHeaderGallery(projects);

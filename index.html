@@ -1,58 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ingrid’s communications and web portfolio preview.">
-<meta name="robots" content="noindex">
-<title>Ingrid — Communications &amp; Web</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="header-gallery.js" defer></script>
-<script src="portfolio.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ingrid’s hospitality portfolio, with practice samples for front desk and guest services roles.">
+  <meta name="robots" content="noindex">
+  <title>Ingrid — Hospitality Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="header-gallery.js" defer></script>
+  <script src="portfolio.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#work">Skip to work</a>
+<body id="top">
+<a class="skip" href="#work">Skip to work samples</a>
+<header class="site-header wrap">
+  <a class="wordmark" href="#top">Ingrid</a>
+  <nav aria-label="Main navigation"><a href="#work">Work samples</a></nav>
+</header>
 <main>
-  <header class="portfolio-header">
-    <div class="intro wrap">
-      <h1>Ingrid <span>Communications &amp; web portfolio</span></h1>
-      <a class="portfolio-index-link" href="#all-work">All projects</a>
+  <section class="hero" aria-labelledby="portfolio-title">
+    <div class="hero-intro wrap">
+      <h1 id="portfolio-title">Front desk &amp; guest services</h1>
+      <p>Ingrid’s hospitality portfolio</p>
     </div>
-    <section class="exhibition" aria-label="Portfolio project gallery" hidden>
+    <section class="exhibition" aria-label="Hospitality work samples gallery" hidden>
       <div class="exhibition-viewport">
         <div class="exhibition-track"></div>
       </div>
-      <p class="exhibition-current wrap" aria-hidden="true"></p>
-      <div class="exhibition-footer">
-        <a href="artwork/credits.html">Fictional work samples · Image credits</a>
+      <div class="exhibition-footer wrap">
+        <p class="exhibition-current" aria-hidden="true"></p>
         <button type="button" class="exhibition-pause">Pause motion</button>
       </div>
     </section>
-  </header>
+  </section>
 
-  <div class="wrap">
-    <section class="gallery" id="work" aria-label="Featured work">
-      <div class="featured" id="featured" aria-live="polite"></div>
-      <div class="browse">
-        <div class="spiral" id="spiral" role="group" aria-label="Spiral project selector"></div>
-        <div class="controls">
-          <button type="button" id="prev">Previous</button>
-          <p id="position"></p>
-          <button type="button" id="next">Next</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="index" id="all-work">
-      <h2>All projects</h2>
-      <ul id="grid"></ul>
-      <noscript><p>Enable JavaScript to browse the six case studies.</p></noscript>
-    </section>
-  </div>
+  <section class="work wrap" id="work" aria-labelledby="work-title">
+    <div class="work-intro">
+      <h2 id="work-title">Work samples</h2>
+      <p>Practice scenarios for hotel, restaurant, and event roles.</p>
+    </div>
+    <ul class="sample-grid" id="samples"></ul>
+    <noscript><p>Enable JavaScript to open the practice samples.</p></noscript>
+  </section>
 </main>
+<footer class="site-footer wrap">
+  <span class="wordmark">Ingrid</span>
+  <a href="artwork/credits.html">Photo credits</a>
+</footer>
 <dialog id="case-study" aria-labelledby="case-title">
   <div class="dialog-inner">
     <button type="button" class="close" autofocus>Close</button>
